@@ -17,7 +17,7 @@ Now, you will need to enter your credentials. Note that the values entered <b>sh
 * You should not need to modify the SCOPE variable. 
 
 ### Entering Your Redirect URI
-You don't need to modify REDIRECT_URI either, but note that the redirect URI needs to be configured in your Spotify app in your developer's account, as disccused in the [README](README.md). If you haven't already, go to [Spotify's Developer Dashboard](https://developer.spotify.com/dashboard/applications), log in, and click "Create a Client ID". When creating your new app through the API, set your redirect URI to `http:localhost:8080`.
+You don't need to modify REDIRECT_URI for the default setup, but note that the redirect URI needs to be configured in your Spotify app in your developer's account, as discussed in the [README](README.md). It must be a full URL including the scheme, for example `http://localhost:8080` or `http://127.0.0.1:8080`; a bare host and port such as `127.0.0.1:8080` will not work. If you haven't already, go to [Spotify's Developer Dashboard](https://developer.spotify.com/dashboard/applications), log in, and click "Create a Client ID". When creating your new app through the API, set your redirect URI to `http://localhost:8080`.
 If you have done this correctly, your settings page should now look like this:
 
 ![Example](examples/uri_settings.png)
@@ -40,5 +40,6 @@ Your `spotitude.config` file should now be ready to go!
 ### Common Issues and Fixes
 * If you log in to Spotify with a Facebook account, you can still find your account in <b>Account > Account overview</b>.
 * If you find that you have issues with scope or with your URI after carefully following the directions above, try using https://google.com for your redirect URI. See also [this issue](https://github.com/dtcrout/spotitude/issues/11).
-* Double check your redirect URI in your config file and app and make sure they are exactly the same.
+* Double check your redirect URI in your config file and app and make sure they are exactly the same, including the `http://` scheme.
+* If the Spotify login page leads nowhere, make sure `make server` is running in a separate terminal while you run `python spotitude.py`.
 * It also helps to make sure you are running the app with the proper version of Python with the dependencies installed. For more on how to do this, see the [README](README.md).
